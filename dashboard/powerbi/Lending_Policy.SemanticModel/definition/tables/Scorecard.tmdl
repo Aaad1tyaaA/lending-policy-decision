@@ -1,0 +1,53 @@
+table Scorecard
+
+	measure 'Issued Training Loans' = SUM('Scorecard'[Training Loans])
+		formatString: #,0
+
+	measure 'Issued Holdout Loans' = SUM('Scorecard'[Holdout Loans])
+		formatString: #,0
+
+	measure 'Holdout ROC AUC' = MAX('Scorecard'[AUC])
+		formatString: 0.000
+
+	measure 'Holdout Brier Score' = MAX('Scorecard'[Brier])
+		formatString: 0.0000
+
+	column 'Training Loans'
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: Training Loans
+
+		annotation SummarizationSetBy = User
+
+	column 'Holdout Loans'
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: Holdout Loans
+
+		annotation SummarizationSetBy = User
+
+	column AUC
+		dataType: double
+		summarizeBy: none
+		sourceColumn: AUC
+
+		annotation SummarizationSetBy = User
+
+	column Brier
+		dataType: double
+		summarizeBy: none
+		sourceColumn: Brier
+
+		annotation SummarizationSetBy = User
+
+	partition Scorecard = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\Scorecard.csv"), [Delimiter = ",", Columns = 4, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Headers, {{"Training Loans", Int64.Type}, {"Holdout Loans", Int64.Type}, {"AUC", type number}, {"Brier", type number}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

@@ -1,0 +1,86 @@
+table Economics
+
+	measure 'Break-even Charge-off' = MAX('Economics'[Break-even PD])
+		formatString: 0.0%
+
+	measure 'Applicants at 40–45% DTI' = SUM('Economics'[Cohort Size])
+		formatString: #,0
+
+	measure 'Model Approval Rate' = SELECTEDVALUE('Approval rate'[Approval rate], MAX('Economics'[Historical Approval]))
+		formatString: 0.00%
+
+	measure 'Model Risk Multiplier' = SELECTEDVALUE('Risk multiplier'[Risk multiplier], MAX('Economics'[Historical Risk]))
+		formatString: 0.000"×"
+
+	measure 'Model Charge-off Rate' = MIN(1, [Model Risk Multiplier] * MAX('Economics'[Baseline PD]))
+		formatString: 0.0%
+
+	measure 'Model Additional Loans' = ROUND([Applicants at 40–45% DTI] * [Model Approval Rate], 0)
+		formatString: #,0
+
+	measure 'Model Contribution' = VAR PD = [Model Charge-off Rate] RETURN [Model Additional Loans] * ((1 - PD) * MAX('Economics'[Gain per Paid Loan]) + PD * MAX('Economics'[Loss per Charge-off]))
+		formatString: \$#,0
+
+	measure 'Charge-off Headroom' = [Break-even Charge-off] - [Model Charge-off Rate]
+		formatString: 0.0%
+
+	column 'Break-even PD'
+		dataType: double
+		summarizeBy: none
+		sourceColumn: Break-even PD
+
+		annotation SummarizationSetBy = User
+
+	column 'Cohort Size'
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: Cohort Size
+
+		annotation SummarizationSetBy = User
+
+	column 'Historical Approval'
+		dataType: double
+		summarizeBy: none
+		sourceColumn: Historical Approval
+
+		annotation SummarizationSetBy = User
+
+	column 'Historical Risk'
+		dataType: double
+		summarizeBy: none
+		sourceColumn: Historical Risk
+
+		annotation SummarizationSetBy = User
+
+	column 'Baseline PD'
+		dataType: double
+		summarizeBy: none
+		sourceColumn: Baseline PD
+
+		annotation SummarizationSetBy = User
+
+	column 'Gain per Paid Loan'
+		dataType: double
+		summarizeBy: none
+		sourceColumn: Gain per Paid Loan
+
+		annotation SummarizationSetBy = User
+
+	column 'Loss per Charge-off'
+		dataType: double
+		summarizeBy: none
+		sourceColumn: Loss per Charge-off
+
+		annotation SummarizationSetBy = User
+
+	partition Economics = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\Economics.csv"), [Delimiter = ",", Columns = 7, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Headers, {{"Break-even PD", type number}, {"Cohort Size", Int64.Type}, {"Historical Approval", type number}, {"Historical Risk", type number}, {"Baseline PD", type number}, {"Gain per Paid Loan", type number}, {"Loss per Charge-off", type number}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

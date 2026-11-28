@@ -1,0 +1,165 @@
+
+=== build_db.py ===
+accepted raw rows 2,260,701 | junk rows dropped 33 | loans 2,260,668 x 151 cols
+rejected rows 27,648,741
+
+=== 00_profile.py ===
+                 column    type % null  distinct             known at
+                     id VARCHAR   0.0% 2,260,668          application
+              loan_amnt  DOUBLE   0.0%     1,572          application
+            funded_amnt  DOUBLE   0.0%     1,572          application
+                   term VARCHAR   0.0%         2          application
+               int_rate  DOUBLE   0.0%       673          application
+            installment  DOUBLE   0.0%    93,301          application
+                  grade VARCHAR   0.0%         7          application
+              sub_grade VARCHAR   0.0%        35          application
+             emp_length VARCHAR   6.5%        11          application
+             annual_inc  DOUBLE   0.0%    89,368          application
+                issue_d VARCHAR   0.0%       139          application
+                    dti  DOUBLE   0.1%    10,845          application
+         fico_range_low  DOUBLE   0.0%        48          application
+        fico_range_high  DOUBLE   0.0%        48          application
+       application_type VARCHAR   0.0%         2          application
+             addr_state VARCHAR   0.0%        51          application
+               zip_code VARCHAR   0.0%       956          application
+                purpose VARCHAR   0.0%        14          application
+            policy_code  DOUBLE   0.0%         1          application
+            loan_status VARCHAR   0.0%         9 post-issue (outcome)
+            total_pymnt  DOUBLE   0.0% 1,633,878           post-issue
+        total_rec_prncp  DOUBLE   0.0%   486,463           post-issue
+          total_rec_int  DOUBLE   0.0%   635,921           post-issue
+             recoveries  DOUBLE   0.0%   132,777           post-issue
+collection_recovery_fee  DOUBLE   0.0%   146,222           post-issue
+           last_pymnt_d VARCHAR   0.1%       136           post-issue
+
+                                                                                                       trap                                                                                               count / evidence
+                               Summary lines in the accepted file ('Total amount funded in policy code...')                                                                                     32 rows (dropped in build)
+                                                     'Loans that do not meet the credit policy' header line                                                                                       1 row (dropped in build)
+                                    Status 'Does not meet the credit policy. Status:...' (old policy loans)                                                                                                    2,749 loans
+                                      Loans with no final outcome (Current, Late, In Grace Period, Default)                                                                                                  912,609 loans
+               int_rate / revol_util stored as plain numbers (13.99 = 13.99%), not '%' strings in this copy                                                                                           int_rate type DOUBLE
+                                                               emp_length is text ('10+ years', '< 1 year')                                                                                                  146,907 nulls
+                                                          FICO stored as a range; project uses the midpoint                                                           2,260,227 rows 4 points wide, 441 rows 5 points wide
+                                     Joint applications (DTI is the primary applicant's; dti = 999 appears)                                                                        120,710 joint loans; 135 with dti = 999
+                   policy_code: accepted file all 1; rejected file 0 or 2 (0 is not in the data dictionary)                                                                     rejected: 27,559,694 with 0, 88,129 with 2
+Rejected Risk_Score is FICO before 5 Nov 2013, VantageScore after (values up to 990 appear from 6 Nov 2013)                                                                       29,001 scores above 850; 18,497,630 null
+                                           Rejected DTI stored as text with '%' ('10%'); parsed to a number 0 unparseable; 1,203,063 coded -1 (missing); 807,971 above 100 (incl. 9999 / 99999 codes) - funnel keeps 0-200
+                                                                        Zip codes masked to 3 digits + 'xx'                                                                               0 accepted rows not in that form
+                           Rejected file under-records 14-30 Nov 2013 (~300/day vs ~3,000/day) and May 2011                                                                              Nov 2013: 35,985; May 2011: 6,380
+       Accepted dates are issue month; rejected dates are application day (timing differs by days to weeks)                                                                                funnel uses month on both sides
+
+=== 01_funnel.py ===
+Funnel by year:
+ year  applications  issued  approval_rate
+ 2007          5877     603         0.1026
+ 2008         27989    2393         0.0855
+ 2009         62272    5281         0.0848
+ 2010        125098   12537         0.1002
+ 2011        239513   21721         0.0907
+ 2012        390644   53367         0.1366
+ 2013        895756  134814         0.1505
+ 2014       2169329  235629         0.1086
+ 2015       3280474  421095         0.1284
+ 2016       5204281  434407         0.0835
+ 2017       7516152  443579         0.0590
+ 2018       9992024  495242         0.0496
+
+All years: 29,909,409 applications, 2,260,668 issued, approval rate 7.6%
+
+Approval rate by FICO band (Jan 2010 - Oct 2013, FICO on both files):
+ fico_band  applications  issued  approval_rate
+       560        212980       0         0.0000
+       580         71241       0         0.0000
+       600         95057       0         0.0000
+       620        130096       0         0.0000
+       640        179970       0         0.0000
+       660        212327   51878         0.2443
+       680        201739   54986         0.2726
+       700        139500   39320         0.2819
+       720         72679   21976         0.3024
+       740         35800   11883         0.3319
+       760         18905    6643         0.3514
+       780         10910    3860         0.3538
+       800          6968    2153         0.3090
+
+=== 02_policy_map.py ===
+Observed cutoffs among issued loans:
+ year  min_fico  max_dti_individual  individual_loans_dti_40_plus  loans
+ 2007     612.0               28.73                             0    603
+ 2008     637.0               29.96                             0   2393
+ 2009     662.0               24.99                             0   5281
+ 2010     662.0               24.99                             0  12537
+ 2011     662.0               29.99                             0  21721
+ 2012     662.0               34.99                             0  53367
+ 2013     662.0               34.99                             0 134814
+ 2014     662.0               39.99                             0 235629
+ 2015     662.0               39.99                             0 421095
+ 2016     662.0               49.96                          2485 434407
+ 2017     662.0               39.99                             0 443579
+ 2018     662.0               39.99                             0 495242
+
+=== 03_vintages.py ===
+36-month vintages, final status:
+ vintage_year  loans  charged_off  still_open  charge_off_rate
+         2012  43470         5903           0           0.1358
+         2013 100422        12378           0           0.1233
+         2014 162570        22315           0           0.1373
+         2015 283173        42132         147           0.1488
+
+Cumulative charge-off at 36 months on book, by quarter:
+   vintage  loans  cum_charge_off
+2012-01-01   6498        0.131117
+2012-04-01   8469        0.141339
+2012-07-01  13322        0.141270
+2012-10-01  15181        0.127857
+2013-01-01  17988        0.125361
+2013-04-01  23136        0.127896
+2013-07-01  27318        0.121678
+2013-10-01  31980        0.118793
+2014-01-01  34074        0.128074
+2014-04-01  37881        0.134843
+2014-07-01  40595        0.135608
+2014-10-01  50020        0.144302
+2015-01-01  56569        0.147431
+2015-04-01  64222        0.152720
+2015-07-01  73572        0.144661
+2015-10-01  88810        0.146875
+
+=== 04_marginal_economics.py ===
+Base band 2015 (36m, individual, DTI 35-40): 9,701 resolved loans
+  PD 22.6% | avg loan $10,778 | avg rate 13.97%
+  gain per good loan $2,013 | loss per bad loan $-4,141
+  EAD $6,414 | LGD 89.0%
+
+2016 pilot, charged off by month 24:
+                    band  loans  avg_int_rate   avg_fico  charged_off_by_mob24     rate
+      35-40% (below cap)   6117     15.608190 694.325486                  1199 0.196011
+40-45% (pilot above cap)   1161     17.562713 691.422911                   245 0.211025
+  relative risk 1.08 (95% CI 0.95-1.22)
+
+2018 volume: 373,898 applicants at DTI 40-45 x 3.10% approval = 11,589 extra loans
+
+Break-even PD 32.7% = 1.45x the base band
+                 scenario  risk_multiplier     pd  expected_loss_per_loan  profit_per_loan  extra_loans  extra_defaults  total_profit
+      Low (no extra risk)            1.000 0.2260                 1289.88           622.19        11589            2619       7210566
+        Base (2016 pilot)            1.077 0.2433                 1388.68           515.69        11589            2819       5976279
+High (pilot upper 95% CI)            1.217 0.2749                 1569.28           321.01        11589            3186       3720198
+
+=== 05_test_design.py ===
+leading_indicator                  charged off by month-on-book 12
+base_rate_mob6                                              0.0405
+base_rate_mob12                                             0.1051
+target_relative_risk                                          1.25
+break_even_relative_risk                                     1.447
+alpha_one_sided                                               0.05
+power                                                          0.8
+loans_needed_per_arm                                          1862
+eligible_new_band_loans_per_month                              966
+share_to_challenger                                           0.25
+months_to_enrol                                                  8
+months_to_first_read                                            25
+kill_switch_mob6_rate                                       0.0587
+
+=== tests ===
+........                                                                 [100%]
+8 passed in 2.47s

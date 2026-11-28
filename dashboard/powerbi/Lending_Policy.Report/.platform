@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "Lending Policy"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "925c65a3-1862-5011-b642-7d7c30149d8b"
+  }
+}

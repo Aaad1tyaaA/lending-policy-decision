@@ -1,0 +1,50 @@
+table DTI
+
+	measure 'DTI Observed Applications' = SUM('DTI'[Application Count])
+		formatString: #,0
+
+	measure 'DTI Loans Issued' = SUM('DTI'[Issued Count])
+		formatString: #,0
+
+	measure 'DTI Issuance Rate' = DIVIDE(SUM('DTI'[Issued Count]), SUM('DTI'[Application Count]))
+		formatString: 0.0%
+
+	column Year
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: Year
+
+		annotation SummarizationSetBy = User
+
+	column 'DTI Band Start'
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: DTI Band Start
+
+		annotation SummarizationSetBy = User
+
+	column 'Application Count'
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: Application Count
+
+		annotation SummarizationSetBy = User
+
+	column 'Issued Count'
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: Issued Count
+
+		annotation SummarizationSetBy = User
+
+	partition DTI = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\DTI.csv"), [Delimiter = ",", Columns = 4, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Headers, {{"Year", Int64.Type}, {"DTI Band Start", Int64.Type}, {"Application Count", Int64.Type}, {"Issued Count", Int64.Type}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

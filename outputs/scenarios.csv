@@ -1,0 +1,4 @@
+scenario,risk_multiplier,pd,expected_loss_per_loan,profit_per_loan,extra_loans,extra_defaults,total_profit
+Low (no extra risk),1.0,0.226,1289.88,622.19,11589,2619,7210566
+Base (2016 pilot),1.077,0.2433,1388.68,515.69,11589,2819,5976279
+High (pilot upper 95% CI),1.217,0.2749,1569.28,321.01,11589,3186,3720198

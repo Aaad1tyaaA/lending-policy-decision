@@ -1,0 +1,21 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	discourageImplicitMeasures
+	sourceQueryCulture: en-US
+
+annotation PBI_QueryOrder = ["DataFolder", "Funnel", "DTI", "FICO DTI", "Vintages", "Scenarios", "Economics", "Scorecard", "Coefficients"]
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+ref table Funnel
+ref table DTI
+ref table 'FICO DTI'
+ref table Vintages
+ref table Scenarios
+ref table Economics
+ref table Scorecard
+ref table Coefficients
+ref table 'Funnel metric'
+ref table 'Approval rate'
+ref table 'Risk multiplier'

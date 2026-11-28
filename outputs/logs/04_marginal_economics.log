@@ -1,0 +1,6 @@
+ pd_base      lgd         ead     avg_loan  avg_int_rate   gain_good     loss_bad       rr    rr_lo    rr_hi  applicants_40_45_2018  approval_35_40_2018  extra_loans  break_even_pd  break_even_multiplier
+0.225956 0.889964 6414.368102 10778.025461     13.974012 2012.650103 -4141.021618 1.076597 0.952702 1.216604                 373898             0.030994        11589       0.327065               1.447471
+                 scenario  risk_multiplier     pd  expected_loss_per_loan  profit_per_loan  extra_loans  extra_defaults  total_profit
+      Low (no extra risk)            1.000 0.2260                 1289.88           622.19        11589            2619       7210566
+        Base (2016 pilot)            1.077 0.2433                 1388.68           515.69        11589            2819       5976279
+High (pilot upper 95% CI)            1.217 0.2749                 1569.28           321.01        11589            3186       3720198

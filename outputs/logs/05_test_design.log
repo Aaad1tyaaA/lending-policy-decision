@@ -1,0 +1,13 @@
+leading_indicator                  charged off by month-on-book 12
+base_rate_mob6                                              0.0405
+base_rate_mob12                                             0.1051
+target_relative_risk                                          1.25
+break_even_relative_risk                                     1.447
+alpha_one_sided                                               0.05
+power                                                          0.8
+loans_needed_per_arm                                          1862
+eligible_new_band_loans_per_month                              966
+share_to_challenger                                           0.25
+months_to_enrol                                                  8
+months_to_first_read                                            25
+kill_switch_mob6_rate                                       0.0587

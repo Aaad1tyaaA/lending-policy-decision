@@ -1,0 +1,80 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net">
+  <diagram name="Current credit decision" id="current_credit_decision">
+    <mxGraphModel page="1" pageWidth="1260" pageHeight="540" grid="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="Current credit decision" parent="1" vertex="1" style="text;html=0;align=left;fontSize=24;fontStyle=1;fontColor=#13364B;">
+          <mxGeometry x="20" y="15" width="1160" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="lane0" value="Applicant" parent="1" vertex="1" style="swimlane;horizontal=0;startSize=144;html=0;whiteSpace=wrap;fontSize=14;fontStyle=1;fillColor=#E7F0F3;swimlaneFillColor=#FFFFFF;strokeColor=#CBDAE1;">
+          <mxGeometry x="12" y="70" width="1236" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="lane1" value="Origination system" parent="1" vertex="1" style="swimlane;horizontal=0;startSize=144;html=0;whiteSpace=wrap;fontSize=14;fontStyle=1;fillColor=#E7F0F3;swimlaneFillColor=#FFFFFF;strokeColor=#CBDAE1;">
+          <mxGeometry x="12" y="160" width="1236" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="lane2" value="Credit policy engine" parent="1" vertex="1" style="swimlane;horizontal=0;startSize=144;html=0;whiteSpace=wrap;fontSize=14;fontStyle=1;fillColor=#E7F0F3;swimlaneFillColor=#FFFFFF;strokeColor=#CBDAE1;">
+          <mxGeometry x="12" y="250" width="1236" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="lane3" value="Underwriter" parent="1" vertex="1" style="swimlane;horizontal=0;startSize=144;html=0;whiteSpace=wrap;fontSize=14;fontStyle=1;fillColor=#E7F0F3;swimlaneFillColor=#FFFFFF;strokeColor=#CBDAE1;">
+          <mxGeometry x="12" y="340" width="1236" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="lane4" value="Funding" parent="1" vertex="1" style="swimlane;horizontal=0;startSize=144;html=0;whiteSpace=wrap;fontSize=14;fontStyle=1;fillColor=#E7F0F3;swimlaneFillColor=#FFFFFF;strokeColor=#CBDAE1;">
+          <mxGeometry x="12" y="430" width="1236" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="start" value="" parent="lane0" vertex="1" style="ellipse;fillColor=#DFF3E9;html=0;whiteSpace=wrap;strokeColor=#567784;fontColor=#13364B;fontSize=12;">
+          <mxGeometry x="158.0" y="35.0" width="20" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="start-label" value="Start" parent="lane0" vertex="1" style="text;html=0;align=center;fontSize=12;fontColor=#13364B;">
+          <mxGeometry x="113" y="58.0" width="110" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="apply" value="Submit application" parent="lane0" vertex="1" style="rounded=1;fillColor=#F7FBFC;html=0;whiteSpace=wrap;strokeColor=#567784;fontColor=#13364B;fontSize=12;">
+          <mxGeometry x="223.0" y="16.0" width="130" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="validate" value="Validate and calculate DTI" parent="lane1" vertex="1" style="rounded=1;fillColor=#F7FBFC;html=0;whiteSpace=wrap;strokeColor=#567784;fontColor=#13364B;fontSize=12;">
+          <mxGeometry x="388.0" y="16.0" width="130" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="decide" value="Pass current policy?" parent="lane2" vertex="1" style="rhombus;fillColor=#FDF2D7;html=0;whiteSpace=wrap;strokeColor=#567784;fontColor=#13364B;fontSize=12;">
+          <mxGeometry x="560.0" y="14.0" width="76" height="62" as="geometry" />
+        </mxCell>
+        <mxCell id="decline" value="Return decision or next action" parent="lane1" vertex="1" style="rounded=1;fillColor=#F7FBFC;html=0;whiteSpace=wrap;strokeColor=#567784;fontColor=#13364B;fontSize=12;">
+          <mxGeometry x="728.0" y="16.0" width="130" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="review" value="Complete underwriting review" parent="lane3" vertex="1" style="rounded=1;fillColor=#F7FBFC;html=0;whiteSpace=wrap;strokeColor=#567784;fontColor=#13364B;fontSize=12;">
+          <mxGeometry x="733.0" y="16.0" width="130" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="fund" value="Confirm acceptance and fund if approved" parent="lane4" vertex="1" style="rounded=1;fillColor=#F7FBFC;html=0;whiteSpace=wrap;strokeColor=#567784;fontColor=#13364B;fontSize=12;">
+          <mxGeometry x="923.0" y="16.0" width="130" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="end" value="" parent="lane4" vertex="1" style="ellipse;fillColor=#DFF3E9;strokeWidth=3;html=0;whiteSpace=wrap;strokeColor=#567784;fontColor=#13364B;fontSize=12;">
+          <mxGeometry x="1153.0" y="35.0" width="20" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="end-label" value="Case closed" parent="lane4" vertex="1" style="text;html=0;align=center;fontSize=12;fontColor=#13364B;">
+          <mxGeometry x="1108" y="58.0" width="110" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="edge0" edge="1" parent="1" source="start" target="apply" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;strokeColor=#567784;fontSize=11;exitX=1;exitY=0.5;entryX=0;entryY=0.5;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge1" edge="1" parent="1" source="apply" target="validate" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;strokeColor=#567784;fontSize=11;exitX=1;exitY=0.5;entryX=0;entryY=0.5;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge2" edge="1" parent="1" source="validate" target="decide" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;strokeColor=#567784;fontSize=11;exitX=1;exitY=0.5;entryX=0;entryY=0.5;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge3" edge="1" parent="1" source="decide" target="decline" value="No" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;strokeColor=#567784;fontSize=11;exitX=0.5;exitY=0;entryX=0;entryY=0.5;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge4" edge="1" parent="1" source="decide" target="review" value="Yes" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;strokeColor=#567784;fontSize=11;exitX=0.5;exitY=1;entryX=0;entryY=0.5;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge5" edge="1" parent="1" source="review" target="fund" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;strokeColor=#567784;fontSize=11;exitX=1;exitY=0.5;entryX=0;entryY=0.5;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge6" edge="1" parent="1" source="fund" target="end" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;strokeColor=#567784;fontSize=11;exitX=1;exitY=0.5;entryX=0;entryY=0.5;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

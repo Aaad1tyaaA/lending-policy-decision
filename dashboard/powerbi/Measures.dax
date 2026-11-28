@@ -1,0 +1,48 @@
+// Measures are already defined in the semantic model.
+
+// Funnel
+Observed Applications = SUM('Funnel'[Application Count])
+Loans Issued = SUM('Funnel'[Issued Count])
+Issuance Rate = DIVIDE(SUM('Funnel'[Issued Count]), SUM('Funnel'[Application Count]))
+
+// DTI
+DTI Observed Applications = SUM('DTI'[Application Count])
+DTI Loans Issued = SUM('DTI'[Issued Count])
+DTI Issuance Rate = DIVIDE(SUM('DTI'[Issued Count]), SUM('DTI'[Application Count]))
+
+// FICO DTI
+FICO Observed Applications = SUM('FICO DTI'[Application Count])
+FICO Loans Issued = SUM('FICO DTI'[Issued Count])
+FICO Issuance Rate = DIVIDE(SUM('FICO DTI'[Issued Count]), SUM('FICO DTI'[Application Count]))
+
+// Vintages
+Weighted Charge-off Proxy = DIVIDE(SUMX('Vintages', 'Vintages'[Funded] * 'Vintages'[Cumulative Rate]), SUM('Vintages'[Funded]))
+
+// Scenarios
+Net Contribution = SUM('Scenarios'[Projected Contribution])
+Additional Funded Loans = SUM('Scenarios'[Incremental Loans])
+Expected Charge-offs = SUM('Scenarios'[Projected Charge-offs])
+Scenario Charge-off Rate = SELECTEDVALUE('Scenarios'[Projected Charge-off Rate])
+Base Contribution = CALCULATE([Net Contribution], 'Scenarios'[Scenario] = "Base")
+Base Additional Loans = CALCULATE([Additional Funded Loans], 'Scenarios'[Scenario] = "Base")
+Contribution vs Base = IF(HASONEVALUE('Scenarios'[Scenario]), [Net Contribution] - CALCULATE([Base Contribution], REMOVEFILTERS('Scenarios')))
+Contribution vs Base Color = SWITCH(TRUE(), [Contribution vs Base] < 0, "#AA3D37", [Contribution vs Base] > 0, "#126952", "#43576B")
+
+// Economics
+Break-even Charge-off = MAX('Economics'[Break-even PD])
+Applicants at 40–45% DTI = SUM('Economics'[Cohort Size])
+Model Approval Rate = SELECTEDVALUE('Approval rate'[Approval rate], MAX('Economics'[Historical Approval]))
+Model Risk Multiplier = SELECTEDVALUE('Risk multiplier'[Risk multiplier], MAX('Economics'[Historical Risk]))
+Model Charge-off Rate = MIN(1, [Model Risk Multiplier] * MAX('Economics'[Baseline PD]))
+Model Additional Loans = ROUND([Applicants at 40–45% DTI] * [Model Approval Rate], 0)
+Model Contribution = VAR PD = [Model Charge-off Rate] RETURN [Model Additional Loans] * ((1 - PD) * MAX('Economics'[Gain per Paid Loan]) + PD * MAX('Economics'[Loss per Charge-off]))
+Charge-off Headroom = [Break-even Charge-off] - [Model Charge-off Rate]
+
+// Scorecard
+Issued Training Loans = SUM('Scorecard'[Training Loans])
+Issued Holdout Loans = SUM('Scorecard'[Holdout Loans])
+Holdout ROC AUC = MAX('Scorecard'[AUC])
+Holdout Brier Score = MAX('Scorecard'[Brier])
+
+// Coefficients
+Log Odds per SD = MAX('Coefficients'[Coefficient])

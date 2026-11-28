@@ -1,0 +1,13 @@
+table 'Risk multiplier'
+
+	column 'Risk multiplier'
+		dataType: double
+		formatString: 0.00"×"
+		sourceColumn: [Value]
+		summarizeBy: none
+
+	partition 'Risk multiplier' = calculated
+		mode: import
+		source = SELECTCOLUMNS(GENERATESERIES(50, 200, 5), "Value", DIVIDE([Value], 100))
+
+	annotation PBI_IsWhatIfParameter = true

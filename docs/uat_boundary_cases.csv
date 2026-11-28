@@ -1,0 +1,12 @@
+uat_case,source,dti,historical_amount_usd,state,source_month,expected_champion_route,expected_challenger_route
+UAT-01,Issued,39.99,10475.0,OK,2016-01,Existing policy,Existing policy
+UAT-02,Issued,39.99,20450.0,CA,2016-02,Existing policy,Existing policy
+UAT-03,Rejected,39.99,3000.0,AL,2018-01,Existing policy,Existing policy
+UAT-04,Rejected,39.99,10000.0,AL,2018-01,Existing policy,Existing policy
+UAT-05,Issued,40.0,8000.0,TX,2016-02,Current high-DTI rule,Pilot eligibility and review
+UAT-06,Rejected,40.0,1000.0,AL,2018-01,Current high-DTI rule,Pilot eligibility and review
+UAT-07,Rejected,40.0,8000.0,AL,2018-01,Current high-DTI rule,Pilot eligibility and review
+UAT-08,Issued,40.01,4325.0,NM,2016-03,Current high-DTI rule,Pilot eligibility and review
+UAT-09,Issued,40.01,33600.0,OK,2016-03,Current high-DTI rule,Pilot eligibility and review
+UAT-10,Rejected,40.01,12000.0,AR,2018-01,Current high-DTI rule,Pilot eligibility and review
+UAT-11,Rejected,40.01,5000.0,CA,2018-01,Current high-DTI rule,Pilot eligibility and review

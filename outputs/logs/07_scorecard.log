@@ -1,0 +1,2 @@
+train_years  holdout_year  train_loans  holdout_loans  holdout_charge_off_rate  mean_predicted_rate  roc_auc  average_precision  brier_score  constant_brier_score
+  2012–2014          2015       105000          35000                 0.146029             0.138624 0.631224           0.213828     0.121458              0.124848

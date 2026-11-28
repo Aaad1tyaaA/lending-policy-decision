@@ -1,0 +1,43 @@
+                 column    type % null  distinct             known at
+                     id VARCHAR   0.0% 2,260,668          application
+              loan_amnt  DOUBLE   0.0%     1,572          application
+            funded_amnt  DOUBLE   0.0%     1,572          application
+                   term VARCHAR   0.0%         2          application
+               int_rate  DOUBLE   0.0%       673          application
+            installment  DOUBLE   0.0%    93,301          application
+                  grade VARCHAR   0.0%         7          application
+              sub_grade VARCHAR   0.0%        35          application
+             emp_length VARCHAR   6.5%        11          application
+             annual_inc  DOUBLE   0.0%    89,368          application
+                issue_d VARCHAR   0.0%       139          application
+                    dti  DOUBLE   0.1%    10,845          application
+         fico_range_low  DOUBLE   0.0%        48          application
+        fico_range_high  DOUBLE   0.0%        48          application
+       application_type VARCHAR   0.0%         2          application
+             addr_state VARCHAR   0.0%        51          application
+               zip_code VARCHAR   0.0%       956          application
+                purpose VARCHAR   0.0%        14          application
+            policy_code  DOUBLE   0.0%         1          application
+            loan_status VARCHAR   0.0%         9 post-issue (outcome)
+            total_pymnt  DOUBLE   0.0% 1,633,878           post-issue
+        total_rec_prncp  DOUBLE   0.0%   486,463           post-issue
+          total_rec_int  DOUBLE   0.0%   635,921           post-issue
+             recoveries  DOUBLE   0.0%   132,777           post-issue
+collection_recovery_fee  DOUBLE   0.0%   146,222           post-issue
+           last_pymnt_d VARCHAR   0.1%       136           post-issue
+
+                                                                                                       trap                                                                                               count / evidence
+                               Summary lines in the accepted file ('Total amount funded in policy code...')                                                                                     32 rows (dropped in build)
+                                                     'Loans that do not meet the credit policy' header line                                                                                       1 row (dropped in build)
+                                    Status 'Does not meet the credit policy. Status:...' (old policy loans)                                                                                                    2,749 loans
+                                      Loans with no final outcome (Current, Late, In Grace Period, Default)                                                                                                  912,609 loans
+               int_rate / revol_util stored as plain numbers (13.99 = 13.99%), not '%' strings in this copy                                                                                           int_rate type DOUBLE
+                                                               emp_length is text ('10+ years', '< 1 year')                                                                                                  146,907 nulls
+                                                          FICO stored as a range; project uses the midpoint                                                           2,260,227 rows 4 points wide, 441 rows 5 points wide
+                                     Joint applications (DTI is the primary applicant's; dti = 999 appears)                                                                        120,710 joint loans; 135 with dti = 999
+                   policy_code: accepted file all 1; rejected file 0 or 2 (0 is not in the data dictionary)                                                                     rejected: 27,559,694 with 0, 88,129 with 2
+Rejected Risk_Score is FICO before 5 Nov 2013, VantageScore after (values up to 990 appear from 6 Nov 2013)                                                                       29,001 scores above 850; 18,497,630 null
+                                           Rejected DTI stored as text with '%' ('10%'); parsed to a number 0 unparseable; 1,203,063 coded -1 (missing); 807,971 above 100 (incl. 9999 / 99999 codes) - funnel keeps 0-200
+                                                                        Zip codes masked to 3 digits + 'xx'                                                                               0 accepted rows not in that form
+                           Rejected file under-records 14-30 Nov 2013 (~300/day vs ~3,000/day) and May 2011                                                                              Nov 2013: 35,985; May 2011: 6,380
+       Accepted dates are issue month; rejected dates are application day (timing differs by days to weeks)                                                                                funnel uses month on both sides

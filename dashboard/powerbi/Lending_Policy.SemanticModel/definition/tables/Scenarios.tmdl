@@ -1,0 +1,79 @@
+table Scenarios
+
+	measure 'Net Contribution' = SUM('Scenarios'[Projected Contribution])
+		formatString: \$#,0
+
+	measure 'Additional Funded Loans' = SUM('Scenarios'[Incremental Loans])
+		formatString: #,0
+
+	measure 'Expected Charge-offs' = SUM('Scenarios'[Projected Charge-offs])
+		formatString: #,0
+
+	measure 'Scenario Charge-off Rate' = SELECTEDVALUE('Scenarios'[Projected Charge-off Rate])
+		formatString: 0.0%
+
+	measure 'Base Contribution' = CALCULATE([Net Contribution], 'Scenarios'[Scenario] = "Base")
+		formatString: \$#,0
+
+	measure 'Base Additional Loans' = CALCULATE([Additional Funded Loans], 'Scenarios'[Scenario] = "Base")
+		formatString: #,0
+
+	measure 'Contribution vs Base' = IF(HASONEVALUE('Scenarios'[Scenario]), [Net Contribution] - CALCULATE([Base Contribution], REMOVEFILTERS('Scenarios')))
+		formatString: \$#,0
+
+	measure 'Contribution vs Base Color' = SWITCH(TRUE(), [Contribution vs Base] < 0, "#AA3D37", [Contribution vs Base] > 0, "#126952", "#43576B")
+		formatString: General Number
+
+	column Scenario
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Scenario
+
+		annotation SummarizationSetBy = User
+
+	column 'Risk Multiplier'
+		dataType: double
+		summarizeBy: none
+		sourceColumn: Risk Multiplier
+
+		annotation SummarizationSetBy = User
+
+	column 'Projected Charge-off Rate'
+		dataType: double
+		summarizeBy: none
+		sourceColumn: Projected Charge-off Rate
+
+		annotation SummarizationSetBy = User
+
+	column 'Projected Contribution'
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: Projected Contribution
+
+		annotation SummarizationSetBy = User
+
+	column 'Incremental Loans'
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: Incremental Loans
+
+		annotation SummarizationSetBy = User
+
+	column 'Projected Charge-offs'
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: Projected Charge-offs
+
+		annotation SummarizationSetBy = User
+
+	partition Scenarios = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\Scenarios.csv"), [Delimiter = ",", Columns = 6, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Headers, {{"Scenario", type text}, {"Risk Multiplier", type number}, {"Projected Charge-off Rate", type number}, {"Projected Contribution", Int64.Type}, {"Incremental Loans", Int64.Type}, {"Projected Charge-offs", Int64.Type}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

@@ -1,0 +1,13 @@
+table 'Approval rate'
+
+	column 'Approval rate'
+		dataType: double
+		formatString: 0%
+		sourceColumn: [Value]
+		summarizeBy: none
+
+	partition 'Approval rate' = calculated
+		mode: import
+		source = SELECTCOLUMNS(GENERATESERIES(0, 10, 1), "Value", DIVIDE([Value], 100))
+
+	annotation PBI_IsWhatIfParameter = true

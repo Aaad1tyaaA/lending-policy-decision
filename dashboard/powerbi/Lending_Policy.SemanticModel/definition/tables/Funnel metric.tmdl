@@ -1,0 +1,35 @@
+table 'Funnel metric'
+
+	column 'Funnel metric'
+		dataType: string
+		sourceColumn: [Value1]
+		summarizeBy: none
+		sortByColumn: 'Funnel metric Order'
+
+		relatedColumnDetails
+			groupByColumn: 'Funnel metric Fields'
+
+	column 'Funnel metric Fields'
+		dataType: string
+		isHidden
+		sourceColumn: [Value2]
+		summarizeBy: none
+		sortByColumn: 'Funnel metric Order'
+
+		extendedProperty ParameterMetadata = {"version":3,"kind":2}
+
+	column 'Funnel metric Order'
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+	partition 'Funnel metric' = calculated
+		mode: import
+		source =
+				{
+				("Observed Applications", NAMEOF('Funnel'[Observed Applications]), 0),
+				("Loans Issued", NAMEOF('Funnel'[Loans Issued]), 1),
+				("Issuance Rate", NAMEOF('Funnel'[Issuance Rate]), 2)
+				}

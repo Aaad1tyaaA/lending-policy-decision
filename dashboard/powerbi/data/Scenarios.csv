@@ -1,0 +1,4 @@
+Scenario,Risk Multiplier,Projected Charge-off Rate,Projected Contribution,Incremental Loans,Projected Charge-offs
+Low,1.0,0.226,7210566,11589,2619
+Base,1.077,0.2433,5976279,11589,2819
+High,1.217,0.2749,3720198,11589,3186
