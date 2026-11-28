@@ -4,7 +4,7 @@
 
 **Bottom line: test approving individual applicants with 40–45% debt-to-income. About 11,600 extra loans a year would add an estimated $6.0M in lifetime contribution. A 25% champion/challenger pilot can test the risk before a wider rollout.**
 
-[Decision memo](docs/decision_memo.md) · [Power BI dashboard](dashboard/Lending_Policy.pbix) · [Editable Power BI project](dashboard/powerbi/Lending_Policy.pbip) · [Dashboard PDF](output/pdf/lending-club-dashboard.pdf) · [Business requirements](docs/Business_Requirements.pdf) · [Excel business case](excel/DTI_Business_Case.xlsx) · [Data profile](docs/data_profile.md)
+[Live app](https://aditya-lending-policy.streamlit.app) · [Decision memo](docs/decision_memo.md) · [Power BI dashboard](dashboard/Lending_Policy.pbix) · [Editable Power BI project](dashboard/powerbi/Lending_Policy.pbip) · [Dashboard PDF](output/pdf/lending-club-dashboard.pdf) · [Business requirements](docs/Business_Requirements.pdf) · [Excel business case](excel/DTI_Business_Case.xlsx) · [Data profile](docs/data_profile.md)
 
 Open the `.pbix` to view the saved dashboard. To open an editable copy and load its CSV data, run `Open dashboard.cmd` and select **Home → Refresh** in Power BI Desktop.
 
