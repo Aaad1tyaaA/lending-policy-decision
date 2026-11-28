@@ -1,5 +1,7 @@
 # Lending Club credit policy: who are we wrongly turning away?
 
+[![tests](https://github.com/Aaad1tyaaA/lending-policy-decision/actions/workflows/tests.yml/badge.svg)](https://github.com/Aaad1tyaaA/lending-policy-decision/actions/workflows/tests.yml)
+
 **Bottom line: test approving individual applicants with 40–45% debt-to-income. About 11,600 extra loans a year would add an estimated $6.0M in lifetime contribution. A 25% champion/challenger pilot can test the risk before a wider rollout.**
 
 [Decision memo](docs/decision_memo.md) · [Power BI dashboard](dashboard/Lending_Policy.pbix) · [Editable Power BI project](dashboard/powerbi/Lending_Policy.pbip) · [Dashboard PDF](output/pdf/lending-club-dashboard.pdf) · [Business requirements](docs/Business_Requirements.pdf) · [Excel business case](excel/DTI_Business_Case.xlsx) · [Data profile](docs/data_profile.md)
